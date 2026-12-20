@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
-  distDir: ".local/.next",
+  // Use .local/.next locally; Vercel's Next.js builder expects .next at build root.
+  distDir: process.env.VERCEL ? ".next" : ".local/.next",
   agentRules: false,
   devIndicators: false,
   poweredByHeader: false,

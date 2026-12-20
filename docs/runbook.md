@@ -61,9 +61,10 @@ npm.cmd run smoke:public
 - Pushing to `main` automatically deploys Production on Vercel; other branches deploy Preview.
 - Local browser checks use installed Edge (or Chromium in CI), synthetic credentials, and isolated
   fixtures under `.local/.data/` cleaned up automatically after each run.
-- Vercel CLI keeps `.vercel/` at the repository root (hardcoded by the CLI). Build output
+- Vercel CLI keeps `.vercel/` at the repository root (hardcoded by the CLI). Local build output
   (`.local/.next`), caches (`.local/.cache`), databases/uploads (`.local/.data`), and Playwright
-  outputs (`.local/test-results`) live under git-ignored `.local/`.
+  outputs (`.local/test-results`) live under git-ignored `.local/`. On Vercel builds
+  (`VERCEL` env set), Next.js uses `.next` because Vercel's Next.js builder expects `/vercel/build/.next`.
 - See [deployment.md](deployment.md), [operator-guide.md](operator-guide.md),
   [database-recovery.md](database-recovery.md), and [free-backups.md](free-backups.md).
 
