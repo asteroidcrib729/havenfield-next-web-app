@@ -88,7 +88,7 @@ export async function readRecoveryBundle(directory: string) {
 }
 export async function readOwnedObject(item: Record<string, string | number | null>) {
   if (item.storage === "local") {
-    const directory = resolve(process.env.LOCAL_UPLOAD_DIR || ".data/uploads");
+    const directory = resolve(process.env.LOCAL_UPLOAD_DIR || ".local/.data/uploads");
     if ((await lstat(directory)).isSymbolicLink())
       throw new Error("Upload root must not be a symbolic link");
     const key = fileName(String(item.id));

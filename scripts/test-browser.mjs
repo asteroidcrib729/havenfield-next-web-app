@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { lstat, rm } from "node:fs/promises";
 import { resolve, relative, isAbsolute } from "node:path";
-const directory = resolve(`.data/e2e-test-${randomUUID()}`);
+const directory = resolve(`.local/.data/e2e-test-${randomUUID()}`);
 if (process.env.E2E_SQLITE_PATH)
   throw Error(
     "The browser runner owns its isolated database; custom E2E_SQLITE_PATH overrides are refused",
@@ -34,7 +34,7 @@ try {
   await cleanup();
 }
 async function cleanup() {
-  const part = relative(resolve(".data"), directory);
+  const part = relative(resolve(".local/.data"), directory);
   if (isAbsolute(part) || !/^e2e-test-[a-f0-9-]{36}$/.test(part))
     throw Error("Unsafe browser cleanup");
   try {

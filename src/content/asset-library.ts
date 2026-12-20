@@ -1,4 +1,4 @@
-// Public repository assets only; source prompts stay in development-plans.
+// Public repository assets only; source prompts stay in docs.
 export const repositoryAssets = [
   {
     id: "HF03-01",

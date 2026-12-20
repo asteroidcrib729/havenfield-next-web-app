@@ -102,14 +102,14 @@ try {
     results,
   };
   const chosen = arg("output");
-  if (chosen && !/^development-plans\/plan04-[a-z-]+\.json$/.test(chosen))
+  if (chosen && !/^docs\/plan04-[a-z-]+\.json$/.test(chosen))
     throw Error("Invalid performance output");
   const file =
     chosen ||
     (process.argv.includes("--baseline")
-      ? "development-plans/plan03-hosted-performance-baseline.json"
-      : "development-plans/plan03-hosted-performance.json");
-  await mkdir("development-plans", { recursive: true });
+      ? "docs/plan03-hosted-performance-baseline.json"
+      : "docs/plan03-hosted-performance.json");
+  await mkdir("docs", { recursive: true });
   await writeFile(
     file,
     await format(JSON.stringify(record), { ...(await resolveConfig(file)), filepath: file }),

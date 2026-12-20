@@ -1,0 +1,71 @@
+name: Security review
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene-and-policy:
+    name: Security hygiene & invariants review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check no sensitive or local artifacts are tracked
+        shell: bash
+        run: |
+          forbidden="$(git ls-files | grep -P '(^|/)\.env($|\.(?!example$))|(\.(ppk|pem|key|hfbackup|coreftp|sqlite|sqlite-wal|sqlite-shm)$)|^\.local/|^\.vercel/|^\.data/|^\.cache/|^\.next/' || true)"
+          if [[ -n "$forbidden" ]]; then
+            echo "ERROR: Forbidden tracked files detected:"
+            echo "$forbidden"
+            exit 1
+          fi
+          echo "Tracked file hygiene check passed."
+      - name: Verify least-privilege permissions in all workflows
+        shell: bash
+        run: |
+          missing=0
+          for wf in .github/workflows/*.yml; do
+            if ! grep -q '^permissions:' "$wf"; then
+              echo "ERROR: $wf is missing an explicit top-level permissions block."
+              missing=1
+            fi
+          done
+          exit "$missing"
+      - name: Verify core security invariants in source
+        shell: bash
+        run: |
+          grep -q "Content-Security-Policy" src/proxy.ts
+          grep -q "strict-dynamic" src/proxy.ts
+          grep -q "frame-ancestors 'none'" src/proxy.ts
+          grep -q "X-Content-Type-Options" next.config.ts
+          grep -q "X-Frame-Options" next.config.ts
+          grep -q "rejectUnauthorized: true" src/server/database.ts
+          grep -q "timingSafeEqual" src/server/auth.ts
+          echo "Security header, TLS, and auth invariants verified."
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Check production dependencies and write summary
+        shell: bash
+        run: |
+          npm audit --omit=dev --audit-level=high
+          {
+            echo "### Security Review Summary"
+            echo "- Tracked file hygiene: passed"
+            echo "- Workflow least-privilege permissions: passed"
+            echo "- CSP, security headers, TLS verification, timing-safe auth invariants: passed"
+            echo "- Production high/critical audit: passed"
+          } >> "$GITHUB_STEP_SUMMARY"

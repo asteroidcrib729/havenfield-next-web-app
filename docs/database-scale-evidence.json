@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2026-10-17T16:31:08.770Z",
+  "measuredAt": "2026-12-20T17:24:38.552Z",
   "engine": "Actual local PostgreSQL 18",
   "articles": 5000,
-  "pagination": { "limit": 12, "offset": 4800, "elapsedMs": 14.19870000000003 },
+  "pagination": { "limit": 12, "offset": 4800, "elapsedMs": 13.699100000000044 },
   "maximumObservedPoolConnections": 2,
   "publicationPlan": [
     {
@@ -16,8 +16,8 @@
             "Total Cost": 580.22,
             "Plan Rows": 12,
             "Plan Width": 78,
-            "Actual Startup Time": 8.783,
-            "Actual Total Time": 8.786,
+            "Actual Startup Time": 6.986,
+            "Actual Total Time": 6.987,
             "Actual Rows": 12,
             "Actual Loops": 1,
             "Disabled": false,
@@ -41,8 +41,8 @@
                 "Total Cost": 580.69,
                 "Plan Rows": 5000,
                 "Plan Width": 78,
-                "Actual Startup Time": 8.422,
-                "Actual Total Time": 8.644,
+                "Actual Startup Time": 6.636,
+                "Actual Total Time": 6.833,
                 "Actual Rows": 4812,
                 "Actual Loops": 1,
                 "Disabled": false,
@@ -72,8 +72,8 @@
                     "Total Cost": 261,
                     "Plan Rows": 5000,
                     "Plan Width": 78,
-                    "Actual Startup Time": 0.013,
-                    "Actual Total Time": 1.543,
+                    "Actual Startup Time": 0.015,
+                    "Actual Total Time": 1.626,
                     "Actual Rows": 5000,
                     "Actual Loops": 1,
                     "Disabled": false,
@@ -108,7 +108,7 @@
           },
           "Planning Time": 0.097,
           "Triggers": [],
-          "Execution Time": 8.963
+          "Execution Time": 7.145
         }
       ]
     }
@@ -160,9 +160,9 @@
             "Temp Read Blocks": 0,
             "Temp Written Blocks": 0
           },
-          "Planning Time": 0.114,
+          "Planning Time": 0.079,
           "Triggers": [],
-          "Execution Time": 0.037
+          "Execution Time": 0.036
         }
       ]
     }

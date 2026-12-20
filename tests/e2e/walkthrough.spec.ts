@@ -3,11 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 test("record isolated portfolio walkthrough", async ({ browser }) => {
   test.skip(process.env.RECORD_WALKTHROUGH !== "1", "Explicit recording pass only");
   test.setTimeout(180000);
-  await mkdir(".data/plan04-recording", { recursive: true });
+  await mkdir(".local/.data/plan04-recording", { recursive: true });
   const context = await browser.newContext({
     baseURL: "http://localhost:3100",
     viewport: { width: 1280, height: 720 },
-    recordVideo: { dir: ".data/plan04-recording", size: { width: 1280, height: 720 } },
+    recordVideo: { dir: ".local/.data/plan04-recording", size: { width: 1280, height: 720 } },
   });
   const headers = { origin: "http://localhost:3100", "x-requested-with": "Havenfield" };
   const receipt = await context.request.post("/api/inquiries", {
@@ -125,7 +125,7 @@ test("record isolated portfolio walkthrough", async ({ browser }) => {
   );
   await context.close();
   await writeFile(
-    ".data/plan04-recording/source.json",
+    ".local/.data/plan04-recording/source.json",
     JSON.stringify({ source: await video.path(), isolated: true, synthetic: true }, null, 2),
   );
 });

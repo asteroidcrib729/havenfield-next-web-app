@@ -1,0 +1,34 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    ignore:
+      # TypeScript 7 is outside typescript-eslint's supported peer range (<6.1.0).
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
+      # Keep @types/node aligned with engines.node (>=24 <25).
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
+      # Keep embedded-postgres aligned with CI postgres:18 rather than 19.x betas.
+      - dependency-name: "embedded-postgres"
+        versions: [">=19.0.0-alpha"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"

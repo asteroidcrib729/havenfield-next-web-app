@@ -8,7 +8,7 @@ import {
 } from "../src/server/encrypted-backup";
 
 const [mode, source, output] = process.argv.slice(2);
-const keyFile = resolve(process.env.BACKUP_KEY_FILE || ".cache/backup-encryption.key");
+const keyFile = resolve(process.env.BACKUP_KEY_FILE || ".local/.cache/backup-encryption.key");
 try {
   if (mode === "key") {
     await mkdir(dirname(keyFile), { recursive: true });

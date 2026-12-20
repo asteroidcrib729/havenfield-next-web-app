@@ -8,8 +8,8 @@ import { rejectsBrokenBackup, roundTrip } from "./backup-contract";
 let directory: string | undefined;
 let db: Database | undefined;
 async function database() {
-  await mkdir(".data", { recursive: true });
-  directory = await mkdtemp(resolve(".data/migration-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  directory = await mkdtemp(resolve(".local/.data/migration-test-"));
   db = await createDatabase({
     url: "",
     sqlitePath: resolve(directory, "test.sqlite"),
@@ -21,7 +21,7 @@ afterEach(async () => {
   await db?.close();
   db = undefined;
   if (directory) {
-    const path = relative(resolve(".data"), directory);
+    const path = relative(resolve(".local/.data"), directory);
     if (isAbsolute(path) || !path.startsWith("migration-test-"))
       throw new Error("Unsafe test cleanup");
     await rm(directory, { recursive: true, force: true, maxRetries: 5 });

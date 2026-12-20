@@ -59,7 +59,7 @@ Mobile initial homepage transfer fell from about 1.75 MB to 0.52 MB by deferring
 
 Owned test clusters/fixtures shut down and clean themselves automatically. Earlier UUID browser databases and confirmed test media were audited against the protected default database before removal. Default SQLite files, fonts and hero hash checks remain unchanged. Unidentified local uploads, the explicitly named older e2e fixture, independent backups and user runtime data are preserved. [Cleanup](cleanup.md) and [cleanup evidence](cleanup-product-evidence.json) record exact removal counts.
 
-The one root repository remains on main with no commits or remotes. No publication was performed. README remains the sole authored root Markdown file; release notes, operating guidance, screenshots, license/asset context and evidence are kept under development-plans. The root MIT LICENSE covers application source, with third-party/generated asset notices handled separately.
+The one root repository remains on main with no commits or remotes. No publication was performed. README remains the sole authored root Markdown file; release notes, operating guidance, screenshots, license/asset context and evidence are kept under docs. The root MIT LICENSE covers application source, with third-party/generated asset notices handled separately.
 
 At this earlier local milestone, the intended origin was https://havenfield.vercel.app and no hosted services existed. Section 08 below supersedes that state with the authorized account-owned deployment. Independent recovery remains a gate in [release acceptance](release-acceptance.md).
 

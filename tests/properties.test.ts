@@ -73,8 +73,8 @@ async function isolated() {
   return { url: url.toString() };
 }
 beforeEach(async () => {
-  await mkdir(".data", { recursive: true });
-  directory = await mkdtemp(resolve(".data/property-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  directory = await mkdtemp(resolve(".local/.data/property-test-"));
   await closeDatabase();
   const options = await isolated();
   Object.assign(process.env, {
@@ -108,7 +108,7 @@ afterEach(async () => {
   for (const schema of schemas.splice(0)) await admin?.query("DROP SCHEMA " + schema + " CASCADE");
   await admin?.end();
   admin = undefined;
-  const bounded = relative(resolve(".data"), directory);
+  const bounded = relative(resolve(".local/.data"), directory);
   if (isAbsolute(bounded) || !bounded.startsWith("property-test-"))
     throw Error("Unsafe fixture cleanup");
   await rm(directory, { recursive: true, force: true, maxRetries: 8, retryDelay: 100 });

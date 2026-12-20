@@ -12,7 +12,7 @@ if (
   !environment.blobToken
 )
   throw new Error(
-    "Configure the private local Preview environment first; see development-plans/local-preview.md",
+    "Configure the private local Preview environment first; see docs/local-preview.md",
   );
 const database = await createDatabase({ autoMigrate: false });
 try {

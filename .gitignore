@@ -1,4 +1,5 @@
 # Generated dependencies/builds and local validation data.
+/.local/
 /.cache/
 /.data/
 /node_modules/

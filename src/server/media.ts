@@ -118,7 +118,7 @@ export async function storeImage(bytes: Buffer, alt = "", owner = "system"): Pro
   if (serverEnvironment().hosted)
     throw new AppError(503, "media_configuration", "Media storage is not configured");
   const directory = resolve(
-    /* turbopackIgnore: true */ process.env.LOCAL_UPLOAD_DIR || ".data/uploads",
+    /* turbopackIgnore: true */ process.env.LOCAL_UPLOAD_DIR || ".local/.data/uploads",
   );
   await mkdir(directory, { recursive: true });
   if ((await lstat(directory)).isSymbolicLink())
@@ -138,7 +138,10 @@ export async function getLocalImage(key: string): Promise<Buffer | null> {
     return null;
   try {
     return await readFile(
-      /* turbopackIgnore: true */ resolve(process.env.LOCAL_UPLOAD_DIR || ".data/uploads", key),
+      /* turbopackIgnore: true */ resolve(
+        process.env.LOCAL_UPLOAD_DIR || ".local/.data/uploads",
+        key,
+      ),
     );
   } catch {
     return null;

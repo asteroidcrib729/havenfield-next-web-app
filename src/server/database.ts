@@ -102,7 +102,7 @@ export async function createDatabase(options: DatabaseOptions = {}): Promise<Dat
     const path = resolve(
       /* turbopackIgnore: true */ options.sqlitePath ||
         process.env.SQLITE_PATH ||
-        ".data/havenfield.sqlite",
+        ".local/.data/havenfield.sqlite",
     );
     mkdirSync(dirname(path), { recursive: true });
     const sqlite = new DatabaseSync(path);

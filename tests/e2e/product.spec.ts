@@ -175,7 +175,10 @@ test("publisher recovers interrupted writing, reuses media and operates the inbo
   await accessible(page);
   await page.setViewportSize({ width: 320, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: ".cache/screenshots/operations-mobile.png", fullPage: true });
+  await page.screenshot({
+    path: ".local/.cache/screenshots/operations-mobile.png",
+    fullPage: true,
+  });
 });
 test("real handlers reject wrong origins and missing mutation headers without exposing private reads", async ({
   page,

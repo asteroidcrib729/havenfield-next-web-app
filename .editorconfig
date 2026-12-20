@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 2
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{sql,yml,yaml,json,mjs,cjs,js,ts,tsx,css,html,svg}]
+indent_size = 2
+
+[*.{png,jpg,jpeg,webp,avif,ico,mp4,woff,woff2,pdf,hfbackup}]
+charset = unset
+end_of_line = unset
+indent_style = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

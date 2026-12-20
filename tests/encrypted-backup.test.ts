@@ -14,7 +14,7 @@ import {
 
 let root: string | undefined;
 afterEach(async () => {
-  if (root?.startsWith(resolve(".data/encryption-test-")))
+  if (root?.startsWith(resolve(".local/.data/encryption-test-")))
     await rm(root, { recursive: true, force: true });
   root = undefined;
 });
@@ -33,8 +33,8 @@ it("authenticates ciphertext, rejects wrong keys, and randomizes repeated export
   expect(() => decryptBackupBytes(one.subarray(0, 12), key)).toThrow();
 });
 it("round-trips a complete recovery bundle and refuses overwrite and path traversal", async () => {
-  await mkdir(".data", { recursive: true });
-  root = await mkdtemp(resolve(".data/encryption-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  root = await mkdtemp(resolve(".local/.data/encryption-test-"));
   const db = await createDatabase({ url: "", sqlitePath: resolve(root, "source.sqlite") });
   try {
     const bundle = resolve(root, "bundle");

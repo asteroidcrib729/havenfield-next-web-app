@@ -1,4 +1,4 @@
-// Small runtime index; prompts and source hashes stay in development-plans.
+// Small runtime index; prompts and source hashes stay in docs.
 export const visualAlt: Record<string, string> = {
   "/media/plan03/courtyard-arrival.webp":
     "Limestone entrance and planted courtyard at The Courtyard House",

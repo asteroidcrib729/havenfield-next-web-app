@@ -9,7 +9,7 @@ export const test = base.extend<{ isolatedRateLimits: void }>({
       if (baseURL !== "http://localhost:3100")
         throw Error("Only the isolated local test origin can reset counters");
       const file = resolve(process.env.E2E_SQLITE_PATH || "");
-      const part = relative(resolve(".data"), file).replaceAll("\\", "/");
+      const part = relative(resolve(".local/.data"), file).replaceAll("\\", "/");
       if (
         isAbsolute(part) ||
         !/^e2e-test-[a-f0-9-]{36}\/database\.sqlite$/.test(part) ||

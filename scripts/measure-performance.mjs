@@ -6,8 +6,8 @@ import lighthouse from "lighthouse";
 import { launch } from "chrome-launcher";
 import { format, resolveConfig } from "prettier";
 const runFile = promisify(execFile);
-await mkdir(".data", { recursive: true });
-const directory = await mkdtemp(resolve(".data/performance-test-"));
+await mkdir(".local/.data", { recursive: true });
+const directory = await mkdtemp(resolve(".local/.data/performance-test-"));
 const environment = {
   ...process.env,
   APP_ENV: "development",
@@ -133,7 +133,7 @@ try {
       "Local Next.js production build, disposable seeded SQLite, headless Chromium/Edge, Lighthouse mobile simulated throttling; no hosted or field data",
     results,
   };
-  const evidencePath = "development-plans/performance-evidence.json";
+  const evidencePath = "docs/performance-evidence.json";
   await writeFile(
     evidencePath,
     await format(JSON.stringify(record), {
@@ -157,7 +157,7 @@ try {
 }
 
 async function cleanupDirectory() {
-  const bounded = relative(resolve(".data"), directory);
+  const bounded = relative(resolve(".local/.data"), directory);
   if (isAbsolute(bounded) || !bounded.startsWith("performance-test-"))
     throw Error("Unsafe performance cleanup");
   await rm(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });

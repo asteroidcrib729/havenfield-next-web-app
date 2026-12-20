@@ -9,7 +9,7 @@ import { properties } from "../src/content/properties";
 import { journalDrafts } from "../src/content/journal-drafts";
 import { storyHomes } from "../src/content/content-links";
 it("all 28 distinct generated assets have intact outputs and coherent four-view property sets", async () => {
-  const manifest = JSON.parse(await readFile("development-plans/plan-03-assets.json", "utf8"));
+  const manifest = JSON.parse(await readFile("docs/plan-03-assets.json", "utf8"));
   expect(manifest.assets).toHaveLength(28);
   expect(new Set(manifest.assets.map((a: { sourceSha256: string }) => a.sourceSha256)).size).toBe(
     28,

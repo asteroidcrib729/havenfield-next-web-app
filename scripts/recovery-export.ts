@@ -6,7 +6,7 @@ import { getDatabase, closeDatabase } from "../src/server/database";
 import { exportDatabase } from "../src/server/backup";
 import { createRecoveryBundle, readOwnedObject } from "../src/server/recovery-bundle";
 try {
-  const parent = resolve(process.env.BACKUP_DESTINATION || ".data/backups");
+  const parent = resolve(process.env.BACKUP_DESTINATION || ".local/.data/backups");
   await mkdir(parent, { recursive: true });
   const directory = resolve(
     parent,

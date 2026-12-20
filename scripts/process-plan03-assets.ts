@@ -3,19 +3,19 @@ import { constants } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, resolve, relative } from "node:path";
 import sharp from "sharp";
-const file = "development-plans/plan-03-assets.json";
+const file = "docs/plan-03-assets.json";
 const manifest = JSON.parse(await readFile(file, "utf8"));
 const sources: Record<string, string> = JSON.parse(
-  await readFile(".data/plan03/source-map.json", "utf8"),
+  await readFile(".local/.data/plan03/source-map.json", "utf8"),
 );
 const exactPrompts: Record<string, string> = JSON.parse(
-  await readFile(".data/plan03/generation-prompts.json", "utf8"),
+  await readFile(".local/.data/plan03/generation-prompts.json", "utf8"),
 );
 const hash = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
 for (const asset of manifest.assets) {
   if (!sources[asset.id]) continue;
   if (
-    !asset.sourcePath.startsWith(".data/plan03/sources/") ||
+    !asset.sourcePath.startsWith(".local/.data/plan03/sources/") ||
     !asset.outputPath.startsWith("public/media/plan03/") ||
     relative(resolve("public/media/plan03"), resolve(asset.outputPath)).startsWith("..")
   )
@@ -78,7 +78,7 @@ manifest.approvedSources = manifest.assets.filter(
 await writeFile(file, JSON.stringify(manifest, null, 2) + "\n");
 await writeFile(
   "src/content/visuals.ts",
-  "// Small runtime index; prompts and source hashes stay in development-plans.\nexport const visualAlt: Record<string,string> = " +
+  "// Small runtime index; prompts and source hashes stay in docs.\nexport const visualAlt: Record<string,string> = " +
     JSON.stringify(
       Object.fromEntries(
         manifest.assets
@@ -95,7 +95,7 @@ await writeFile(
 );
 await writeFile(
   "src/content/asset-library.ts",
-  "// Public read-only image index. Original prompts remain in development-plans.\nexport const repositoryAssets = " +
+  "// Public read-only image index. Original prompts remain in docs.\nexport const repositoryAssets = " +
     JSON.stringify(
       manifest.assets
         .filter((a: { approval: string }) => a.approval === "technical-review-passed")
@@ -148,14 +148,14 @@ for (let i = 0; i < available.length; i++) {
     top: y + 213,
   });
 }
-await mkdir("development-plans/assets", { recursive: true });
+await mkdir("docs/assets", { recursive: true });
 if (available.length)
   await sharp({
     create: { width: cols * width, height: rows * height, channels: 3, background: "#f8f6f1" },
   })
     .composite(overlays)
     .webp({ quality: 84 })
-    .toFile("development-plans/assets/plan03-contact-sheet.webp");
+    .toFile("docs/assets/plan03-contact-sheet.webp");
 console.log(
   JSON.stringify({
     approvedSources: manifest.approvedSources,

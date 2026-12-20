@@ -108,9 +108,9 @@ test("responsive routes, reduced motion and accessible forms", async ({ page }) 
   ).toEqual([]);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await page.screenshot({ path: ".cache/screenshots/home-desktop.png", fullPage: true });
+  await page.screenshot({ path: ".local/.cache/screenshots/home-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.screenshot({ path: ".cache/screenshots/home-mobile.png", fullPage: true });
+  await page.screenshot({ path: ".local/.cache/screenshots/home-mobile.png", fullPage: true });
 });
 
 test("editor signs in, uploads a cover, saves, publishes, revises and deletes", async ({
@@ -159,7 +159,7 @@ test("editor signs in, uploads a cover, saves, publishes, revises and deletes", 
     "populated editor at 320px",
   ).toBe(true);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.screenshot({ path: ".cache/screenshots/editor-desktop.png", fullPage: true });
+  await page.screenshot({ path: ".local/.cache/screenshots/editor-desktop.png", fullPage: true });
   await page.getByLabel("Article title", { exact: true }).fill(title + " revised");
   await page.getByLabel("URL slug").fill(slug + "-revised");
   await page.getByRole("button", { name: "Save article", exact: true }).click();

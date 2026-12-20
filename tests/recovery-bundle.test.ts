@@ -9,13 +9,13 @@ let root: string | undefined;
 const handles: Database[] = [];
 afterEach(async () => {
   for (const db of handles.splice(0)) await db.close();
-  if (root && root.startsWith(resolve(".data/recovery-test-")))
+  if (root && root.startsWith(resolve(".local/.data/recovery-test-")))
     await rm(root, { recursive: true, force: true });
   root = undefined;
 });
 it("round-trips object bytes and relational media metadata and refuses corruption", async () => {
-  await mkdir(".data", { recursive: true });
-  root = await mkdtemp(resolve(".data/recovery-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  root = await mkdtemp(resolve(".local/.data/recovery-test-"));
   const source = await createDatabase({ url: "", sqlitePath: resolve(root, "source.sqlite") });
   handles.push(source);
   const id = randomUUID(),
@@ -54,8 +54,8 @@ it("round-trips object bytes and relational media metadata and refuses corruptio
   await expect(readRecoveryBundle(directory)).rejects.toThrow("checksum");
 });
 it("refuses a manifest containing a traversal filename", async () => {
-  await mkdir(".data", { recursive: true });
-  root = await mkdtemp(resolve(".data/recovery-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  root = await mkdtemp(resolve(".local/.data/recovery-test-"));
   const db = await createDatabase({ url: "", sqlitePath: resolve(root, "source.sqlite") });
   handles.push(db);
   const directory = resolve(root, "bundle");

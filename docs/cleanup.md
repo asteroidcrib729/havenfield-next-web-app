@@ -45,7 +45,7 @@ Disposable PostgreSQL clusters and migration/recovery fixture directories were c
 
 Audited and removed 9 earlier UUID browser databases with their sidecars and 7 confirmed test upload files: 34 files / 6,471,342 logical bytes. Upload ownership was established from the test databases and checked against an isolated read copy of the default database. Six protected default-database/font/hero hashes are unchanged. Unidentified uploads, the older explicitly named e2e fixture and independent backups were preserved. New browser/portable-database/recovery/performance fixtures now remove their own data after owned processes close.
 
-The temporary clean-install source/dependency copy and 41 owned preparation files were removed after verification. The copy's two Next-generated pg/sharp junctions were unlinked without traversing or deleting their targets before recursive cleanup. Review screenshots and sanitized machine evidence remain under development-plans; root application dependencies and the npm cache remain available. No external service, root Git history or default development database was deleted.
+The temporary clean-install source/dependency copy and 41 owned preparation files were removed after verification. The copy's two Next-generated pg/sharp junctions were unlinked without traversing or deleting their targets before recursive cleanup. Review screenshots and sanitized machine evidence remain under docs; root application dependencies and the npm cache remain available. No external service, root Git history or default development database was deleted.
 
 ## Deployment verification cleanup (2026-10-15)
 

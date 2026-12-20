@@ -10,8 +10,8 @@ import { remapRecoveryMedia } from "../src/server/recovery-media";
 import { createDatabase } from "../src/server/database";
 const run = promisify(execFile);
 it("exports and restores real image bytes through the independent recovery CLIs", async () => {
-  await mkdir(".data", { recursive: true });
-  const root = await mkdtemp(resolve(".data/recovery-cli-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  const root = await mkdtemp(resolve(".local/.data/recovery-cli-test-"));
   const source = resolve(root, "source.sqlite"),
     uploads = resolve(root, "uploads"),
     destination = resolve(root, "backups"),
@@ -190,7 +190,7 @@ it("exports and restores real image bytes through the independent recovery CLIs"
       ),
     ).rejects.toThrow();
   } finally {
-    if (root.startsWith(resolve(".data/recovery-cli-test-")))
+    if (root.startsWith(resolve(".local/.data/recovery-cli-test-")))
       await rm(root, { recursive: true, force: true, maxRetries: 5 });
   }
 }, 60000);

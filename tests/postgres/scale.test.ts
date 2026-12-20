@@ -51,7 +51,7 @@ it("bounds pagination and pooling on 5000 synthetic PostgreSQL articles", async 
       "INSERT INTO app_settings(key,value) VALUES('deployment_environment','production')",
     );
     await expect(createDatabase({ url: url.toString() })).rejects.toThrow("binding");
-    const evidencePath = "development-plans/database-scale-evidence.json";
+    const evidencePath = "docs/database-scale-evidence.json";
     await writeFile(
       evidencePath,
       await format(

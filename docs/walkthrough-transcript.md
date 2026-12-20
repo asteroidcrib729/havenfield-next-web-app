@@ -11,4 +11,4 @@ The silent recording demonstrates the actual application in an isolated local da
 7. **Inquiry:** the inbox filters to Alex Example's invented request. Its conversation stage becomes Viewing requested and an internal note asks for the illustrative brochure and floor plan. Saving persists the note. No message is sent and no appointment is booked.
 8. **Public tour:** the read-only studio tour introduces the four workflows and displays its fixed inquiry example. The recording finishes at the public collection.
 
-[Watch the recording](https://havenfieldre.vercel.app/media/havenfield-walkthrough.mp4) ? [Case study](case-study.md)
+[Watch the recording](https://havenfieldre.vercel.app/media/havenfield-walkthrough.mp4) · [Case study](case-study.md)

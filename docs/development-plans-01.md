@@ -35,7 +35,7 @@ project-root/
   database/schema.sql
   scripts/               # Explicit migrations, seed and password setup
   tests/                 # Service/content tests and browser journeys
-  development-plans/     # All authored Markdown except root README
+  docs/                  # All authored Markdown except root README
 ```
 
 The next product milestone is [development plan 02](development-plan-02.md). Future plans use the next unused two-digit number (`development-plan-03.md`, then `04`, etc.); this historical plan 01 retains its original plural filename. All progress, architecture and production Markdown stays in this directory. The root contains one repository without imported legacy history; no remote is configured or publication claimed.

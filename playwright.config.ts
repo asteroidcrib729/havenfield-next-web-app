@@ -3,10 +3,11 @@ import { randomBytes, randomUUID, scryptSync } from "node:crypto";
 const password = process.env.E2E_PASSWORD || randomBytes(24).toString("base64url");
 const salt = randomBytes(32).toString("hex");
 process.env.E2E_PASSWORD = password;
-const sqlitePath = process.env.E2E_SQLITE_PATH || `.data/e2e-${randomUUID()}.sqlite`;
+const sqlitePath = process.env.E2E_SQLITE_PATH || `.local/.data/e2e-${randomUUID()}.sqlite`;
 process.env.E2E_SQLITE_PATH = sqlitePath;
 export default defineConfig({
   testDir: "./tests/e2e",
+  outputDir: ".local/test-results",
   timeout: 90_000,
   expect: { timeout: 30_000 },
   workers: 1,

@@ -1,9 +1,43 @@
-# Keep formatter output consistent on Windows and CI while detecting binary files.
+# Normalize text files to LF across Windows, macOS, and Linux CI checkouts.
 * text=auto eol=lf
+
+# Mark source and config formats explicitly as text.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.nvmrc text eol=lf
+.prettierignore text eol=lf
+.vercelignore text eol=lf
+
+# Keep lockfiles and generated evidence out of default diff noise.
+package-lock.json linguist-generated=true -diff
+
+# Preserve binary assets without line-ending conversion or diffing.
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.webp binary
 *.avif binary
+*.ico binary
 *.mp4 binary
+*.woff binary
 *.woff2 binary
+*.pdf binary
+*.zip binary
+*.hfbackup binary
+*.sqlite binary
+*.sqlite-wal binary
+*.sqlite-shm binary

@@ -6,8 +6,8 @@ import { createDatabase } from "../src/server/database";
 import { exportDatabase, restoreDatabase } from "../src/server/backup";
 import { legacyUpgrade } from "./migration-contract";
 it("restores the historical format-1 schema export into the current version", async () => {
-  await mkdir(".data", { recursive: true });
-  const root = await mkdtemp(resolve(".data/legacy-backup-test-"));
+  await mkdir(".local/.data", { recursive: true });
+  const root = await mkdtemp(resolve(".local/.data/legacy-backup-test-"));
   const source = await createDatabase({
       url: "",
       sqlitePath: resolve(root, "source.sqlite"),
@@ -42,7 +42,7 @@ it("restores the historical format-1 schema export into the current version", as
   } finally {
     await source.close();
     await target.close();
-    if (root.startsWith(resolve(".data/legacy-backup-test-")))
+    if (root.startsWith(resolve(".local/.data/legacy-backup-test-")))
       await rm(root, { recursive: true, force: true, maxRetries: 5 });
   }
 });

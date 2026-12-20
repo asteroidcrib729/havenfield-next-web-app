@@ -15,7 +15,7 @@ try {
   console.error(
     error instanceof AppError
       ? error.message
-      : "Configuration is incomplete. Check the environment matrix in development-plans/operator-guide.md; private values are never printed.",
+      : "Configuration is incomplete. Check the environment matrix in docs/operator-guide.md; private values are never printed.",
   );
   process.exitCode = 1;
 }

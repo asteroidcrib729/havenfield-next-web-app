@@ -46,7 +46,7 @@ async function run(command: string, args: string[]): Promise<void> {
   });
 }
 async function cleanup(directory: string) {
-  const path = relative(resolve(".data"), resolve(directory));
+  const path = relative(resolve(".local/.data"), resolve(directory));
   if (isAbsolute(path) || path.startsWith("..") || !path.startsWith("postgres-test-"))
     throw new Error("Refusing test cleanup outside its owned directory");
   await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -78,8 +78,8 @@ try {
       pg_ctl: string;
     };
     pgCtl = binaries.pg_ctl;
-    await mkdir(".data", { recursive: true });
-    directory = await mkdtemp(resolve(".data/postgres-test-"));
+    await mkdir(".local/.data", { recursive: true });
+    directory = await mkdtemp(resolve(".local/.data/postgres-test-"));
     clusterPath = resolve(directory, "cluster");
     const passwordFile = resolve(directory, "password.tmp");
     const password = randomBytes(32).toString("hex");

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  distDir: ".local/.next",
   agentRules: false,
   devIndicators: false,
   poweredByHeader: false,
@@ -8,7 +9,14 @@ const config: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   serverExternalPackages: ["pg"],
   outputFileTracingExcludes: {
-    "/*": ["./.cache/**/*", "./.data/**/*", "./development-plans/**/*", "./tests/**/*", "./.env*"],
+    "/*": [
+      "./.local/.cache/**/*",
+      "./.local/.data/**/*",
+      "./.local/test-results/**/*",
+      "./docs/**/*",
+      "./tests/**/*",
+      "./.env*",
+    ],
   },
   images: {
     qualities: [60, 75],

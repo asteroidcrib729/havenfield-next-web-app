@@ -301,7 +301,7 @@ export async function deleteMedia(id: string, actor: string, cleanup = false) {
     if (!/^[a-f0-9-]{36}\.webp$/.test(item.objectKey))
       throw new AppError(409, "media_key", "Image key is invalid");
     const directory = resolve(
-      /* turbopackIgnore: true */ process.env.LOCAL_UPLOAD_DIR || ".data/uploads",
+      /* turbopackIgnore: true */ process.env.LOCAL_UPLOAD_DIR || ".local/.data/uploads",
     );
     const path = resolve(directory, item.objectKey);
     const bounded = relative(directory, path);

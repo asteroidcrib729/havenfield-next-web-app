@@ -6,7 +6,7 @@ import { closeDatabase, getDatabase } from "../src/server/database";
 import { exportDatabase } from "../src/server/backup";
 try {
   const backup = await exportDatabase(await getDatabase());
-  const directory = resolve(".data/backups");
+  const directory = resolve(".local/.data/backups");
   await mkdir(directory, { recursive: true });
   const path = resolve(
     directory,
