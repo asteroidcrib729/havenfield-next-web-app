@@ -1,5 +1,6 @@
-import { readdir, lstat, readFile, rm } from "node:fs/promises";
+import { readdir, lstat, rm } from "node:fs/promises";
 import { resolve, relative, isAbsolute } from "node:path";
+import { readRegularFile } from "./safe-file";
 export function retainedBundles(items: { name: string; date: Date }[]) {
   const sorted = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
   const daily = new Map<string, string>(),
@@ -27,8 +28,9 @@ export async function pruneRecoveryBundles(destination: string, dryRun = true) {
       throw new Error("Unsafe owned backup path");
     const manifestPath = resolve(path, "manifest.json");
     try {
-      if ((await lstat(manifestPath)).isSymbolicLink()) continue;
-      const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+      const manifest = JSON.parse(
+        (await readRegularFile(manifestPath, 4 * 1024 * 1024)).toString("utf8"),
+      );
       if (
         manifest.format !== 1 ||
         !/^[a-f0-9]{64}$/.test(manifest.databaseChecksum) ||

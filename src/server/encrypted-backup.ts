@@ -1,8 +1,9 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readRecoveryBundle } from "./recovery-bundle";
+import { readRegularFile } from "./safe-file";
 
 const magic = Buffer.from("HAVENFIELD-BACKUP-1\n");
 const limit = 256 * 1024 * 1024;
@@ -12,7 +13,7 @@ const validName = (name: string) =>
 export function encryptBackupBytes(plain: Buffer, key: Buffer): Buffer {
   if (key.length !== 32 || plain.length > limit) throw new Error("Invalid backup key or size");
   const nonce = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", key, nonce);
+  const cipher = createCipheriv("aes-256-gcm", key, nonce, { authTagLength: 16 });
   cipher.setAAD(magic);
   const encrypted = Buffer.concat([cipher.update(gzipSync(plain)), cipher.final()]);
   return Buffer.concat([magic, nonce, cipher.getAuthTag(), encrypted]);
@@ -28,7 +29,9 @@ export function decryptBackupBytes(encrypted: Buffer, key: Buffer): Buffer {
     throw new Error("Invalid encrypted backup");
   try {
     const offset = magic.length;
-    const decipher = createDecipheriv("aes-256-gcm", key, encrypted.subarray(offset, offset + 12));
+    const decipher = createDecipheriv("aes-256-gcm", key, encrypted.subarray(offset, offset + 12), {
+      authTagLength: 16,
+    });
     decipher.setAAD(magic);
     decipher.setAuthTag(encrypted.subarray(offset + 12, offset + 28));
     const compressed = Buffer.concat([
@@ -42,10 +45,7 @@ export function decryptBackupBytes(encrypted: Buffer, key: Buffer): Buffer {
 }
 
 async function boundedFile(path: string, maximum: number) {
-  const info = await lstat(path);
-  if (!info.isFile() || info.isSymbolicLink() || info.size > maximum)
-    throw new Error("Unsafe backup input or size");
-  return readFile(path);
+  return readRegularFile(path, maximum, "Unsafe backup input or size");
 }
 
 export async function readBackupKey(path: string) {

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, writeFile } from "node:fs/promises";
 import { resolve, relative, isAbsolute } from "node:path";
 import { parseBackup, type DatabaseBackup } from "./backup";
+import { readRegularFile } from "./safe-file";
 type ObjectEntry = { id: string; file: string; checksum: string; bytes: number };
 type Manifest = { format: 1; databaseChecksum: string; objects: ObjectEntry[] };
 const digest = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
@@ -48,10 +49,7 @@ export async function readRecoveryBundle(directory: string) {
     const path = resolve(root, file),
       part = relative(root, path);
     if (isAbsolute(part) || part.startsWith("..")) throw new Error("Invalid recovery path");
-    const info = await lstat(path);
-    if (info.isSymbolicLink() || !info.isFile() || info.size > max)
-      throw new Error("Invalid recovery file");
-    return readFile(path);
+    return readRegularFile(path, max, "Invalid recovery file");
   };
   const rawBackup = JSON.parse(
     (await bounded("database.json", 100 * 1024 * 1024)).toString("utf8"),
@@ -93,11 +91,8 @@ export async function readOwnedObject(item: Record<string, string | number | nul
       throw new Error("Upload root must not be a symbolic link");
     const key = fileName(String(item.id));
     if (item.object_key !== key) throw new Error("Invalid local media key");
-    const path = resolve(directory, key),
-      info = await lstat(path);
-    if (info.isSymbolicLink() || !info.isFile() || info.size > 4 * 1024 * 1024)
-      throw new Error("Invalid local object");
-    return readFile(path);
+    const path = resolve(directory, key);
+    return readRegularFile(path, 4 * 1024 * 1024, "Invalid local object");
   }
   const url = new URL(String(item.url));
   if (
